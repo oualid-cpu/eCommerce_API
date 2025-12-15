@@ -1,0 +1,39 @@
+{
+  "name": "ecommerce_api",
+  "version": "1.0.0",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/oualid-cpu/eCommerce_API/issues"
+  },
+  "description": "",
+  "main": "index.js",
+  "imports": {
+    "#utils": {
+      "development": "./src/utils/index.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "#services": {
+      "development": "./src/services/index.ts",
+      "default": "./dist/services/index.js"
+    },
+    "#controllers": {
+      "development": "./src/controllers/index.ts",
+      "default": "./dist/controllers/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/app.ts",
+    "prebuild": "rm -rf dist",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node --env-file=.env dist/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oualid-cpu/eCommerce_API.git"
+  },
+  "homepage": "https://github.com/oualid-cpu/eCommerce_API#readme"
+}
